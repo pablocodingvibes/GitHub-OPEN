@@ -606,6 +606,53 @@ type MintSceneMaterials = {
 
 const MIN_DECAL_COVERAGE = 0.99;
 const MIN_INITIAL_DECAL_COVERAGE = 0.76;
+const KNIT_RELIEF_BUMP_SCALE = 0.1;
+
+function createKnitReliefMap() {
+  const size = 1024;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("The knitted fabric detail could not be created.");
+
+  context.fillStyle = "rgb(128, 128, 128)";
+  context.fillRect(0, 0, size, size);
+  const stitchScale = 1.5;
+  context.save();
+  context.scale(stitchScale, stitchScale);
+  drawStitchField(context, size / stitchScale, size / stitchScale, true);
+  context.restore();
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.NoColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+function addKnitStitchDetail(texture: THREE.Texture) {
+  const image = texture.image as (CanvasImageSource & { width: number; height: number }) | null;
+  if (!image || !image.width || !image.height) {
+    throw new Error("The sweater colour texture is unavailable.");
+  }
+
+  const canvas = document.createElement("canvas");
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("The knitted stitch detail could not be added.");
+
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  const stitchScale = 3;
+  context.save();
+  context.globalAlpha = 0.28;
+  context.scale(stitchScale, stitchScale);
+  drawStitchField(context, canvas.width / stitchScale, canvas.height / stitchScale);
+  context.restore();
+
+  texture.image = canvas;
+  texture.needsUpdate = true;
+}
 
 function disposeModel(root: THREE.Object3D) {
   const materials = new Set<THREE.Material>();
@@ -1309,6 +1356,8 @@ export function MintKnitwearPrototype({
         try {
           modelRoot = gltf.scene;
           const modelMeshes: THREE.Mesh[] = [];
+          const knitReliefMap = createKnitReliefMap();
+          const enhancedColorMaps = new Set<THREE.Texture>();
 
           modelRoot.traverse((object) => {
             if (!(object instanceof THREE.Mesh)) return;
@@ -1326,9 +1375,18 @@ export function MintKnitwearPrototype({
 
             const originalMaterial = originalMaterials[0];
             const material = originalMaterial.clone();
+            if (material.map && !enhancedColorMaps.has(material.map)) {
+              addKnitStitchDetail(material.map);
+              enhancedColorMaps.add(material.map);
+            }
             material.color.set(hex(designRef.current?.sweaterColor ?? baseColorRef.current));
             material.roughness = Math.max(material.roughness, 0.93);
             material.metalness = 0;
+            if (!material.bumpMap) {
+              material.bumpMap = knitReliefMap;
+              material.bumpScale = KNIT_RELIEF_BUMP_SCALE;
+            }
+            material.needsUpdate = true;
             const anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
             for (const texture of [
               material.map,
