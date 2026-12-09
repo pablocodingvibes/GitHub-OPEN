@@ -1,0 +1,227 @@
+.knit-prototype {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(30px, 5vw, 68px) clamp(18px, 5vw, 72px) 32px;
+  color: var(--open-navy);
+}
+
+.prototype-intro {
+  margin-bottom: 30px;
+}
+
+.render-caption,
+.prototype-footnote {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.45px;
+}
+
+.prototype-intro h1 {
+  margin: 13px 0 7px;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 62px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.prototype-intro > p:last-child {
+  color: var(--open-dark-grey);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.prototype-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 292px;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.prototype-render {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--open-grey);
+  background: var(--open-orange-cyan-gradient);
+}
+
+.prototype-render .knit-preview-canvas {
+  background: var(--open-white);
+}
+
+.knit-preview-wrap,
+.knit-preview-canvas {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 57vw, 700px);
+  min-height: 460px;
+}
+
+.knit-preview-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.knit-preview-error {
+  position: absolute;
+  inset: auto 16px 46px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--open-red) 15%, var(--open-white));
+  color: var(--open-navy);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.render-caption {
+  position: absolute;
+  right: 18px;
+  bottom: 17px;
+  left: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--open-navy);
+  font-size: 8px;
+}
+
+.prototype-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 24px 23px;
+  border: 1px solid var(--open-grey);
+  background: var(--open-white);
+}
+
+.control-heading h2 {
+  margin: 9px 0 0;
+  color: var(--open-navy);
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.prototype-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 21px;
+}
+
+.prototype-swatch {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgba(0, 24, 66, 0.2);
+  border-radius: 50%;
+  background: var(--swatch-color);
+  cursor: pointer;
+  outline-offset: 3px;
+}
+
+.prototype-swatch.is-selected {
+  outline: 1px solid var(--open-navy);
+}
+
+.prototype-swatch:focus-visible,
+.prototype-select:focus-visible {
+  outline: 2px solid var(--open-navy);
+  outline-offset: 3px;
+}
+
+.selected-colour {
+  margin-top: 11px;
+  color: var(--open-dark-grey);
+  font-size: 11px;
+}
+
+.motif-heading {
+  margin-top: 35px;
+  padding-top: 26px;
+  border-top: 1px solid var(--open-grey);
+}
+
+.motif-label {
+  margin-top: 20px;
+  color: var(--open-dark-grey);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.prototype-select {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--open-grey);
+  border-radius: 0;
+  background: var(--open-white);
+  color: var(--open-navy);
+  font: inherit;
+  font-size: 12px;
+}
+
+.motif-colour-label {
+  margin-top: 22px;
+}
+
+.motif-swatches {
+  margin-top: 12px;
+}
+
+.prototype-note {
+  margin-top: auto;
+  padding-top: 28px;
+  color: var(--open-dark-grey);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.prototype-footnote {
+  margin-top: 17px;
+  color: var(--open-dark-grey);
+  font-size: 8px;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .prototype-layout {
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 16px;
+  }
+
+  .prototype-controls {
+    padding: 20px 17px;
+  }
+}
+
+@media (max-width: 680px) {
+  .knit-prototype {
+    padding-top: 30px;
+  }
+
+  .prototype-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .knit-preview-wrap,
+  .knit-preview-canvas {
+    height: min(112vw, 590px);
+    min-height: 410px;
+  }
+
+  .prototype-controls {
+    padding: 22px;
+  }
+
+  .prototype-note {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--open-grey);
+  }
+}
