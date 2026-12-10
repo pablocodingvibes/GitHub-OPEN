@@ -1,0 +1,356 @@
+{
+  "meta": {
+    "home": {
+      "title": "Digital meets analogue — Open Christmas 2026",
+      "description": "An ugly Christmas sweater experiment from Open. Get offline, get creative and design something wonderfully human.",
+      "ogTitle": "Digital meets analogue — Open Christmas 2026",
+      "ogDescription": "Less prompting. More making. Design an exceptionally ugly Christmas sweater with Open."
+    },
+    "design": {
+      "title": "Make your Christmas sweater — Open",
+      "description": "Mix colours, add festive motifs and make a Christmas sweater that is entirely yours.",
+      "ogTitle": "Make your Christmas sweater — Open",
+      "ogDescription": "A little festive, a little ridiculous, a whole lot of you."
+    },
+    "masterpiece": {
+      "title": "Your Christmas masterpiece — Open",
+      "description": "Your own Christmas fashion moment. Download your personalised sweater or turn your design into a duplicate-stitch pattern.",
+      "ogTitle": "Your Christmas masterpiece — Open",
+      "ogDescription": "Well, look at you. A true Christmas fashion icon."
+    },
+    "pattern": {
+      "title": "Make it IRL: your knitting chart — Open",
+      "description": "Download a personalised duplicate-stitch embroidery booklet generated from your Christmas sweater artwork, with a chart, yarn legend and row-by-row instructions.",
+      "ogTitle": "Make it IRL: your knitting chart — Open",
+      "ogDescription": "From pixels to purls. A real craft pattern for your digital Christmas creation."
+    },
+    "prototype3d": {
+      "title": "The Knit Wool Study — Open 3D prototype",
+      "description": "A standalone browser preview of a CC0 knitted sweater model."
+    },
+    "greeting": {
+      "title": "A wonderfully creative Christmas — Open",
+      "description": "Wishing you a wonderfully creative Christmas and a happy New Year. With love, the Open team.",
+      "ogTitle": "A wonderfully creative Christmas — Open",
+      "ogDescription": "A little joy, a little creativity, and a Christmas sweater like no other. With love from Open."
+    }
+  },
+  "home": {
+    "hero": {
+      "headline": "Digital<br />meets <em>analogue.</em>",
+      "lede": "AI can do a lot. This one's yours. Make an exceptionally ugly Christmas sweater — no prompts, no perfect answers, just you and your imagination.",
+      "ctaPrimary": "GET OFFLINE. GET UGLY.",
+      "ctaSecondary": "Free to make. Impossible to get wrong."
+    },
+    "manifesto": {
+      "headline": "The more digital our lives become, the more we value what's <em>real.</em>",
+      "body1": "AI is moving fast. And alongside it, people are finding their way back to board games, books, knitting, pens and paper — and getting together in a room to make something.",
+      "body2": "At Open, we don't think it's a choice between the two. We love what technology can enable, and the human creativity, curiosity and connection it should amplify.",
+      "boldStatement": "The digital workplace needs an analogue counterbalance.",
+      "stats": {
+        "stat1": {
+          "value": "+136%",
+          "label": "searches for \"analogue hobbies\"",
+          "detail": "in six months"
+        },
+        "stat2": {
+          "value": "+1,200%",
+          "label": "searches for yarn kits",
+          "detail": "as people make time to make"
+        }
+      },
+      "sources": {
+        "source1": "Source: UC Riverside",
+        "source2": "Quartz"
+      }
+    },
+    "making": {
+      "headline": "Sometimes friction<br />is a <em>feature.</em>",
+      "body1": "We set out to wear ugly Christmas sweaters to dinner. Most of us didn't own one, so we decided to make our own. Now it's your turn.",
+      "body2": "Design one on screen, then take the idea off-screen. Print the chart, pick up a pen, play a board game, cook something complicated. Give your brain a little room to recharge.",
+      "cta": "MAKE YOUR SWEATER",
+      "card": {
+        "text": "Put everyone's designs on the office noticeboard. Turn the winning one into a knitting pattern.",
+        "signoff": "THE FUTURE IS DIGITAL.<br /><strong>HUMANS AREN'T.</strong>"
+      }
+    },
+    "closing": {
+      "text": "Here's to a little less scrolling<br />and a lot more <em>making.</em>",
+      "note": "Wishing you a wonderfully human Christmas."
+    }
+  },
+  "design": {
+    "pageTitle": {
+      "headline": "Make it <em>yours.</em>",
+      "tagline": "A dash of festive. A pinch of questionable. No wrong answers.",
+      "instructions": "Pick a yarn colour, add festive motifs or your own words, then drag them onto the 3D sweater — or drag anywhere else to rotate and inspect your knit."
+    },
+    "editor": {
+      "masterpiece": "Your Little Masterpiece",
+      "sweaterColour": {
+        "title": "Sweater colour",
+        "label": "Sweater"
+      },
+      "addMotif": {
+        "title": "Add a motif"
+      },
+      "motifColour": {
+        "title": "Motif colour",
+        "label": "Motif",
+        "helpSelected": "Colour applies to the selected motif.",
+        "helpUnselected": "Choose a colour for your next motif."
+      },
+      "addWords": {
+        "title": "Add your words",
+        "placeholder": "Words for your sweater",
+        "button": "Add"
+      },
+      "yourMotifs": {
+        "title": "Your motifs",
+        "empty": "Your added motifs will appear here."
+      },
+      "selectedMotif": {
+        "title": "Selected motif",
+        "help": "Drag it on the sweater to move. Make it bigger, smaller or turn it.",
+        "aria": {
+          "smaller": "Make selected motif smaller",
+          "larger": "Make selected motif larger",
+          "rotate": "Rotate selected motif",
+          "remove": "Remove selected motif"
+        },
+        "removeButton": "Remove"
+      }
+    },
+    "actions": {
+      "surprise": "Surprise me",
+      "reset": "Reset sweater",
+      "resetConfirm": "Start fresh? Your current design will be replaced.",
+      "finish": "LOOK AT THIS MASTERPIECE",
+      "note": "Ready for your Christmas fashion moment?"
+    },
+    "motifNames": {
+      "snowflake": "Snowflake",
+      "tree": "Christmas tree",
+      "deer": "Reindeer",
+      "star": "Star",
+      "candy": "Candy cane",
+      "bauble": "Bauble",
+      "gingerbread": "Gingerbread",
+      "lights": "Fairy lights",
+      "diamond": "Fair Isle",
+      "text": "Your words"
+    }
+  },
+  "masterpiece": {
+    "pageTitle": {
+      "headline": "A true Christmas<br />fashion icon.",
+      "subtext": "Your masterpiece is ready. The catwalk probably isn't."
+    },
+    "actions": {
+      "download": {
+        "preparing": "PREPARING YOUR SWEATER...",
+        "ready": "DOWNLOAD MY SWEATER"
+      },
+      "keepTinkering": "KEEP TINKERING",
+      "startAgain": "Start again",
+      "downloaded": "Your sweater PNG is downloaded! Share your masterpiece or turn it into a real stitch pattern below."
+    },
+    "errors": {
+      "prepare": "We couldn't prepare your sweater image just now. Refresh the page or click \"Keep tinkering\" to try again.",
+      "download": "Your download didn't start. Please click \"Download my sweater\" again or check your browser's download settings."
+    },
+    "irl": {
+      "headline": "Love it? Make it IRL.",
+      "body": "Take your creation off the screen and onto a real sweater.\nYour very own duplicate-stitch pattern is waiting.",
+      "cta": "MAKE IT IRL"
+    }
+  },
+  "pattern": {
+    "pageTitle": {
+      "headline": "Love it? Make it IRL.",
+      "subtext": "Your creativity deserves a life beyond the screen."
+    },
+    "chart": {
+      "preparing": "PREPARING...",
+      "dimensions": "{{width}} × {{height}}",
+      "ariaLabel": "Your decorative artwork as a colour-coded knitting chart"
+    },
+    "info": {
+      "headline": "A little stitch of magic.",
+      "body": "A plain sweater. A needle. A few colourful yarns. Your festive creation, one little stitch at a time.",
+      "name": {
+        "label": "Made especially for",
+        "placeholder": "Your name (optional)"
+      },
+      "width": {
+        "label": "Chart width",
+        "unit": "stitches"
+      },
+      "details": "{{height}} rows · up to 5 yarn colours",
+      "legend": {
+        "label": "Your yarn palette",
+        "format": "{{letter}}   {{color}}   /   {{count}} stitches"
+      },
+      "empty": "Your sweater has no decorative stitches yet. Add a motif to create a chart."
+    },
+    "actions": {
+      "download": {
+        "preparing": "PREPARING YOUR BOOKLET...",
+        "ready": "DOWNLOAD MY KNITTING PATTERN"
+      },
+      "downloaded": "Your duplicate-stitch booklet is downloaded — grab a tapestry needle and some yarn!",
+      "error": {
+        "prepare": "We couldn't build your knitting booklet just now. Try adjusting the chart width or refreshing the page.",
+        "download": "Your PDF download didn't start. Please click \"Download my knitting pattern\" again or check your browser's download settings."
+      },
+      "finish": {
+        "downloaded": "THAT'S A WRAP!",
+        "notDownloaded": "A CHRISTMAS WISH FROM OPEN"
+      }
+    },
+    "disclaimer": "A duplicate-stitch embroidery pattern for an existing sweater — not a sweater construction pattern. Includes a stitch chart, yarn legend, every row and a beginner's guide. Fit depends on your sweater's gauge."
+  },
+  "prototype3d": {
+    "headline": "The knit wool study.",
+    "subtext": "A first look at a CC0 garment model in the browser.",
+    "controls": {
+      "dragToRotate": "DRAG TO ROTATE",
+      "choosePreview": "Choose your preview.",
+      "previewModes": {
+        "mint": "Mint Knit Wool Sweater",
+        "procedural": "Procedural fallback"
+      },
+      "texture": {
+        "title": "A softer detail.",
+        "label": "Knit texture",
+        "modes": {
+          "current": "Current finish",
+          "subtle": "Subtle knit detail"
+        }
+      },
+      "wool": {
+        "title": "Choose your wool."
+      },
+      "motif": {
+        "title": "A small detail.",
+        "label": "Knitted motif",
+        "colourLabel": "Motif yarn"
+      },
+      "note": {
+        "current": "Current finish accentuates the knitted stitch depth, crevice occlusion, and soft wool micro-fuzz across the 3D garment.",
+        "subtle": "Subtle knit detail softens normal relief and stitch-valley occlusion for a lighter, finer-gauge wool finish. Switch back to Current finish to compare.",
+        "procedural": "The original procedural sweater remains available here as a 3D fallback. The pattern and download experience is separate."
+      }
+    },
+    "footnote": "A visual prototype · not a garment pattern"
+  },
+  "greeting": {
+    "headline": "THAT'S A WRAP!",
+    "body1": "Whether you've created a masterpiece or an absolute Christmas disaster,\nwe hope it brings a little joy.",
+    "body2": "Wishing you a wonderfully creative Christmas\nand a happy New Year.",
+    "signature": "With love, the Open team.",
+    "actions": {
+      "website": "WE ARE OPEN",
+      "another": "ONE MORE SWEATER?"
+    }
+  },
+  "yarns": {
+    "berry": "Christmas red",
+    "forest": "Forest green",
+    "cream": "Warm white",
+    "pink": "Candy pink",
+    "gold": "Golden yellow",
+    "blue": "Winter blue"
+  },
+  "pdf": {
+    "cover": {
+      "tagline": "A LITTLE CHRISTMAS GIFT FROM OPEN",
+      "headline1": "LOVE IT?",
+      "headline2": "MAKE IT IRL.",
+      "personalized": "Made for {{name}}",
+      "default": "Your wonderfully personal Christmas creation.",
+      "subtitle": "A duplicate-stitch embroidery pattern. Not a sweater construction pattern.",
+      "specs": "{{width}} stitches wide x {{height}} rows / {{colors}} yarn colours"
+    },
+    "chart": {
+      "title": "Your stitch chart.",
+      "subtitle": "One square = one knitted stitch. Read from the bottom, right to left.",
+      "blankSquares": "Blank squares: leave the existing sweater stitch untouched.",
+      "sleevesNote": "This front-view chart includes the sleeves. Align it with your sweater front; stitch each motif in its corresponding area. Blank shoulder and neck areas are not fabric."
+    },
+    "yarns": {
+      "title": "Meet your yarns.",
+      "subtitle": "Match the colours below with the closest yarn shades you can find.",
+      "label": "{{letter}}   {{color}}   /   {{count}} stitches"
+    },
+    "materials": {
+      "title": "YOUR MATERIALS",
+      "body": "A plain stocking-stitch knitted sweater; smooth yarn in the shades above, similar in thickness to the sweater yarn; a blunt tapestry needle; scissors; a tape measure; and removable stitch markers."
+    },
+    "gauge": {
+      "title": "CHECK YOUR GAUGE",
+      "body1": "Measure stitches per 10 cm on your own sweater. Chart width in cm = {{width}} / (stitches per 10 cm) x 10. Chart height in cm = {{height}} / (rows per 10 cm) x 10. Adjust the chart size before downloading if it does not fit.",
+      "body2": "The chart assumes knit stitches are wider than they are tall (a 1.25 row-to-stitch ratio). Your actual gauge may differ. Stitch counts are exact; yarn quantities depend on yarn, gauge and your tails."
+    },
+    "tutorial": {
+      "title": "A little stitch of magic.",
+      "subtitle": "A beginner-friendly guide to duplicate stitch embroidery",
+      "steps": [
+        {
+          "title": "1. Find your canvas.",
+          "body": "Choose a plain stocking-stitch sweater. Each stitch looks like a little V. Wash and dry it first, then lay it flat. Mark the centre of the front and the bottom of your planned artwork."
+        },
+        {
+          "title": "2. Plan the placement.",
+          "body": "Read the chart from the bottom up. Each square is one existing V stitch. Column numbers run left to right; the written rows run right to left. Blank squares are skipped, not embroidered. The full chart includes sleeves: place these motifs on their matching sleeve rather than across the air between sleeve and body."
+        },
+        {
+          "title": "3. Thread your needle.",
+          "body": "Use a blunt tapestry needle and a manageable length of yarn, about 40-50 cm. Leave a 10 cm tail inside the sweater. Do not knot or pull the fabric tight."
+        },
+        {
+          "title": "4. Trace the V.",
+          "body": "Bring the needle from the inside to the bottom point of the V you are covering. Slide it under both legs of the stitch immediately above. Bring the yarn back down through the same bottom point. Your new yarn now covers the original V."
+        },
+        {
+          "title": "5. One square at a time.",
+          "body": "Follow the symbols for each row. Change yarn colour when the symbol changes. Leave long blank areas untouched; start a fresh yarn length for a separate motif instead of carrying yarn across a long gap. Keep stitches relaxed."
+        },
+        {
+          "title": "6. Finish with care.",
+          "body": "Weave each tail under nearby stitches on the inside. Check that the fabric still stretches. Gently steam or block according to your sweater care label, without flattening the embroidery. Wear your creation proudly."
+        }
+      ]
+    },
+    "rows": {
+      "title": "Every row, just for you.",
+      "subtitle": "Start at row 1 (the bottom). Work each row from right to left.",
+      "legend": "A-E = yarn symbols. - = skip an existing stitch. A run such as 4A means cover 4 stitches with yarn A. Each row adds up to the full chart width.",
+      "format": "Row {{row}}: {{runs}}"
+    },
+    "closing": {
+      "title": "That's a wrap.",
+      "subtitle": "A wonderfully creative Christmas, with love from the Open team.",
+      "body": "Whether this is a masterpiece or an absolute Christmas disaster, we hope it brings a little joy.",
+      "website": "weareopen.eu"
+    }
+  },
+  "errors": {
+    "3dPreview": "The 3D preview is unavailable. Your choices remain saved.",
+    "prototype3dFallback": "The 3D preview is unavailable. Your saved design is still intact.",
+    "imageExport": "Your browser could not create an image.",
+    "chartGeneration": "Chart generation is unavailable.",
+    "pdfEmptyOptions": "Empty options"
+  },
+  "ui": {
+    "navigation": {
+      "open": "Open Communication"
+    },
+    "buttons": {
+      "previous": "Previous slide",
+      "next": "Next slide",
+      "close": "Close",
+      "morePages": "More pages"
+    }
+  }
+}
