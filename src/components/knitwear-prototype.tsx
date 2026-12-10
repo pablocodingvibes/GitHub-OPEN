@@ -648,59 +648,68 @@ function createSeededRandom(seed: number) {
 }
 
 function computeWoolSheenColor(yarnHex: string) {
-  return new THREE.Color(yarnHex).lerp(new THREE.Color("#f7f2e8"), 0.58);
+  const base = new THREE.Color(yarnHex);
+  const luminance = base.getLuminance();
+  const warmHighlight = new THREE.Color("#fff8eb");
+  const coolHighlight = new THREE.Color("#ebe8e0");
+  return luminance > 0.5
+    ? base.clone().lerp(coolHighlight, 0.35)
+    : base.clone().lerp(warmHighlight, 0.45);
 }
 
 function createWoolMicroFiberMaps(): {
   bumpMap: THREE.CanvasTexture;
   sheenRoughnessMap: THREE.CanvasTexture;
+  normalMap: THREE.CanvasTexture;
 } {
-  const size = 512;
+  const size = 1024;
   const bumpCanvas = document.createElement("canvas");
   const sheenCanvas = document.createElement("canvas");
-  bumpCanvas.width = sheenCanvas.width = size;
-  bumpCanvas.height = sheenCanvas.height = size;
+  const normalCanvas = document.createElement("canvas");
+  bumpCanvas.width = sheenCanvas.width = normalCanvas.width = size;
+  bumpCanvas.height = sheenCanvas.height = normalCanvas.height = size;
   const bumpContext = bumpCanvas.getContext("2d");
   const sheenContext = sheenCanvas.getContext("2d");
-  if (!bumpContext || !sheenContext) {
+  const normalContext = normalCanvas.getContext("2d");
+  if (!bumpContext || !sheenContext || !normalContext) {
     throw new Error("The knitted wool fiber maps could not be created.");
   }
 
   bumpContext.fillStyle = "rgb(128, 128, 128)";
   bumpContext.fillRect(0, 0, size, size);
   sheenContext.clearRect(0, 0, size, size);
-  sheenContext.fillStyle = "rgba(255, 255, 255, 0.9)";
+  sheenContext.fillStyle = "rgba(255, 255, 255, 0.92)";
   sheenContext.fillRect(0, 0, size, size);
+  normalContext.fillStyle = "rgb(128, 128, 255)";
+  normalContext.fillRect(0, 0, size, size);
 
   const rand = createSeededRandom(20261209);
-  const fiberCount = 2600;
+  const fiberCount = 8500;
   bumpContext.lineCap = "round";
   sheenContext.lineCap = "round";
+  normalContext.lineCap = "round";
 
   for (let i = 0; i < fiberCount; i++) {
     const x = rand() * size;
     const y = rand() * size;
-    const length = 3 + rand() * 10;
+    const length = 2 + rand() * 14;
     const angle = rand() * Math.PI * 2;
-    const bend = (rand() - 0.5) * 4;
+    const bend = (rand() - 0.5) * 6;
     const ex = x + Math.cos(angle) * length;
     const ey = y + Math.sin(angle) * length;
     const cx = (x + ex) / 2 - Math.sin(angle) * bend;
     const cy = (y + ey) / 2 + Math.cos(angle) * bend;
-    const shade = Math.round(104 + rand() * 52);
-    const width = 0.55 + rand() * 0.75;
-    const sheenAlpha = (0.76 + rand() * 0.24).toFixed(3);
+    const shade = Math.round(96 + rand() * 64);
+    const width = 0.45 + rand() * 0.85;
+    const sheenAlpha = (0.68 + rand() * 0.32).toFixed(3);
 
-    // Wrap fibers across tile edges so UV tiling has no seams.
     for (const ox of [-size, 0, size]) {
       for (const oy of [-size, 0, size]) {
-        if (x + ox < -16 || x + ox > size + 16 || y + oy < -16 || y + oy > size + 16) {
-          continue;
-        }
+        if (x + ox < -24 || x + ox > size + 24 || y + oy < -24 || y + oy > size + 24) continue;
         bumpContext.beginPath();
         bumpContext.moveTo(x + ox, y + oy);
         bumpContext.quadraticCurveTo(cx + ox, cy + oy, ex + ox, ey + oy);
-        bumpContext.strokeStyle = `rgba(${shade}, ${shade}, ${shade}, 0.55)`;
+        bumpContext.strokeStyle = `rgba(${shade}, ${shade}, ${shade}, 0.48)`;
         bumpContext.lineWidth = width;
         bumpContext.stroke();
 
@@ -708,25 +717,43 @@ function createWoolMicroFiberMaps(): {
         sheenContext.moveTo(x + ox, y + oy);
         sheenContext.quadraticCurveTo(cx + ox, cy + oy, ex + ox, ey + oy);
         sheenContext.strokeStyle = `rgba(255, 255, 255, ${sheenAlpha})`;
-        sheenContext.lineWidth = width * 1.15;
+        sheenContext.lineWidth = width * 1.25;
         sheenContext.stroke();
+
+        const nx = Math.cos(angle) * 0.5 + 0.5;
+        const ny = Math.sin(angle) * 0.5 + 0.5;
+        normalContext.beginPath();
+        normalContext.moveTo(x + ox, y + oy);
+        normalContext.quadraticCurveTo(cx + ox, cy + oy, ex + ox, ey + oy);
+        normalContext.strokeStyle = `rgba(${Math.round(nx * 255)}, ${Math.round(ny * 255)}, 255, 0.35)`;
+        normalContext.lineWidth = width * 0.7;
+        normalContext.stroke();
       }
     }
   }
 
-  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
-  bumpMap.colorSpace = THREE.NoColorSpace;
-  bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
-  bumpMap.repeat.set(16, 16);
-  bumpMap.needsUpdate = true;
+  const baseBumpMap = new THREE.CanvasTexture(bumpCanvas);
+  baseBumpMap.colorSpace = THREE.NoColorSpace;
+  baseBumpMap.wrapS = baseBumpMap.wrapT = THREE.RepeatWrapping;
+  baseBumpMap.repeat.set(20, 20);
+  baseBumpMap.anisotropy = 16;
+  baseBumpMap.needsUpdate = true;
 
   const sheenRoughnessMap = new THREE.CanvasTexture(sheenCanvas);
   sheenRoughnessMap.colorSpace = THREE.NoColorSpace;
   sheenRoughnessMap.wrapS = sheenRoughnessMap.wrapT = THREE.RepeatWrapping;
-  sheenRoughnessMap.repeat.set(14, 14);
+  sheenRoughnessMap.repeat.set(18, 18);
+  sheenRoughnessMap.anisotropy = 16;
   sheenRoughnessMap.needsUpdate = true;
 
-  return { bumpMap, sheenRoughnessMap };
+  const normalMap = new THREE.CanvasTexture(normalCanvas);
+  normalMap.colorSpace = THREE.NoColorSpace;
+  normalMap.wrapS = normalMap.wrapT = THREE.RepeatWrapping;
+  normalMap.repeat.set(20, 20);
+  normalMap.anisotropy = 16;
+  normalMap.needsUpdate = true;
+
+  return { bumpMap: baseBumpMap, sheenRoughnessMap, normalMap };
 }
 
 function readTexturePixels(texture: THREE.Texture, width: number, height: number) {
@@ -897,21 +924,29 @@ function enhanceGlbWoolMaps(
 }
 
 function createContactShadowTexture() {
-  const size = 512;
+  const size = 1024;
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
   const context = canvas.getContext("2d");
   if (!context) throw new Error("Could not create studio shadow texture.");
 
   context.clearRect(0, 0, size, size);
-  const drawSoftEllipse = (cx: number, cy: number, rx: number, ry: number, alpha: number) => {
+  const drawSoftEllipse = (
+    cx: number,
+    cy: number,
+    rx: number,
+    ry: number,
+    alpha: number,
+    falloff = 1,
+  ) => {
     context.save();
     context.translate(cx, cy);
     context.scale(1, ry / rx);
-    const gradient = context.createRadialGradient(0, 0, rx * 0.08, 0, 0, rx);
-    gradient.addColorStop(0, `rgba(18, 16, 15, ${alpha})`);
-    gradient.addColorStop(0.5, `rgba(18, 16, 15, ${alpha * 0.45})`);
-    gradient.addColorStop(1, "rgba(18, 16, 15, 0)");
+    const gradient = context.createRadialGradient(0, 0, rx * 0.05, 0, 0, rx);
+    gradient.addColorStop(0, `rgba(14, 12, 10, ${alpha})`);
+    gradient.addColorStop(0.3, `rgba(14, 12, 10, ${alpha * 0.6})`);
+    gradient.addColorStop(0.65, `rgba(14, 12, 10, ${alpha * 0.25})`);
+    gradient.addColorStop(1, "rgba(14, 12, 10, 0)");
     context.fillStyle = gradient;
     context.beginPath();
     context.arc(0, 0, rx, 0, Math.PI * 2);
@@ -919,12 +954,14 @@ function createContactShadowTexture() {
     context.restore();
   };
 
-  // Wide ambient grounding shadow plus denser core shadow directly beneath the ribbed hem.
-  drawSoftEllipse(256, 256, 232, 130, 0.14);
-  drawSoftEllipse(256, 256, 148, 82, 0.18);
+  drawSoftEllipse(512, 512, 460, 260, 0.09);
+  drawSoftEllipse(512, 512, 320, 180, 0.13);
+  drawSoftEllipse(512, 512, 200, 110, 0.19);
+  drawSoftEllipse(512, 512, 110, 60, 0.26);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 16;
   texture.needsUpdate = true;
   return texture;
 }
@@ -1501,13 +1538,14 @@ function updateSweaterColor(
   for (const material of state.materials) {
     material.color.set(color);
     material.sheenColor.copy(sheenColor);
+    material.clearcoatRoughness = 0.35;
   }
 }
 
 function applyWoolTextureMode(state: MintSceneMaterials, mode: MintTextureMode) {
-  const normalStrength = mode === "subtle" ? 1.12 : 1.45;
-  const aoIntensity = mode === "subtle" ? 0.78 : 0.95;
-  const bumpScale = mode === "subtle" ? 0.0045 : 0.008;
+  const normalStrength = mode === "subtle" ? 0.95 : 1.25;
+  const aoIntensity = mode === "subtle" ? 0.72 : 0.92;
+  const bumpScale = mode === "subtle" ? 0.0035 : 0.0065;
   for (const material of state.materials) {
     const originalScale = state.normalScaleDefaults.get(material);
     if (originalScale) material.normalScale.copy(originalScale).multiplyScalar(normalStrength);
@@ -1628,11 +1666,11 @@ export function MintKnitwearPrototype({
     scene.background = new THREE.Color("#FFFFFF");
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const roomEnvironment = new RoomEnvironment();
-    const envRenderTarget = pmremGenerator.fromScene(roomEnvironment, 0.045);
+    const envRenderTarget = pmremGenerator.fromScene(roomEnvironment, 0.035);
     roomEnvironment.dispose();
     pmremGenerator.dispose();
     scene.environment = envRenderTarget.texture;
-    scene.environmentIntensity = 0.42;
+    scene.environmentIntensity = 0.38;
 
     const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 100);
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -1643,32 +1681,40 @@ export function MintKnitwearPrototype({
     controls.minPolarAngle = 0.2;
     controls.maxPolarAngle = Math.PI - 0.2;
 
-    scene.add(new THREE.HemisphereLight("#fffcf5", "#8a7f72", 0.92));
+    scene.add(new THREE.HemisphereLight("#fffef8", "#9a9082", 0.65));
 
-    const keyLight = new THREE.DirectionalLight("#fff7eb", 2.15);
-    keyLight.position.set(-3.8, 5.8, 5.5);
+    const keyLight = new THREE.DirectionalLight("#fffaf0", 2.4);
+    keyLight.position.set(-4.2, 6.5, 6);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(2048, 2048);
-    keyLight.shadow.camera.left = -2.6;
-    keyLight.shadow.camera.right = 2.6;
-    keyLight.shadow.camera.top = 2.8;
-    keyLight.shadow.camera.bottom = -2.8;
-    keyLight.shadow.camera.near = 1;
-    keyLight.shadow.camera.far = 18;
-    keyLight.shadow.bias = -0.0002;
-    keyLight.shadow.normalBias = 0.018;
-    keyLight.shadow.radius = 3.5;
+    keyLight.shadow.mapSize.set(4096, 4096);
+    keyLight.shadow.camera.left = -2.8;
+    keyLight.shadow.camera.right = 2.8;
+    keyLight.shadow.camera.top = 3.2;
+    keyLight.shadow.camera.bottom = -3.2;
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 22;
+    keyLight.shadow.bias = -0.00015;
+    keyLight.shadow.normalBias = 0.012;
+    keyLight.shadow.radius = 4;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight("#e2ecf7", 0.68);
-    fillLight.position.set(4.2, 1.5, 4.8);
+    const fillLight = new THREE.DirectionalLight("#e8f0fa", 0.55);
+    fillLight.position.set(4.8, 1.2, 5.2);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight("#fff1dc", 0.92);
-    rimLight.position.set(0.4, 3.6, -4.5);
+    const bottomFill = new THREE.DirectionalLight("#f5efe6", 0.22);
+    bottomFill.position.set(0, -3.5, 0);
+    scene.add(bottomFill);
+
+    const rimLight = new THREE.DirectionalLight("#fff3e0", 0.85);
+    rimLight.position.set(0.6, 4.2, -5);
     scene.add(rimLight);
 
-    const groundMaterial = new THREE.ShadowMaterial({ opacity: 0.13 });
+    const rimLight2 = new THREE.DirectionalLight("#f0ece4", 0.35);
+    rimLight2.position.set(-0.8, 2.8, -3.5);
+    scene.add(rimLight2);
+
+    const groundMaterial = new THREE.ShadowMaterial({ opacity: 0.11 });
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(18, 18), groundMaterial);
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
@@ -1863,11 +1909,12 @@ export function MintKnitwearPrototype({
         try {
           modelRoot = gltf.scene;
           const modelMeshes: THREE.Mesh[] = [];
-          const anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+          const anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 16);
           const fiberMaps = createWoolMicroFiberMaps();
           fiberMaps.bumpMap.anisotropy = anisotropy;
           fiberMaps.sheenRoughnessMap.anisotropy = anisotropy;
-          extraTextures.push(fiberMaps.bumpMap, fiberMaps.sheenRoughnessMap);
+          fiberMaps.normalMap.anisotropy = anisotropy;
+          extraTextures.push(fiberMaps.bumpMap, fiberMaps.sheenRoughnessMap, fiberMaps.normalMap);
           const processedWoolMaps = new Map<THREE.Texture, ReturnType<typeof enhanceGlbWoolMaps>>();
 
           modelRoot.traverse((object) => {
@@ -1890,22 +1937,24 @@ export function MintKnitwearPrototype({
               name: originalMaterial.name,
               color: yarnHex,
               map: originalMaterial.map,
-              normalMap: originalMaterial.normalMap,
-              normalScale: originalMaterial.normalScale.clone(),
+              normalMap: fiberMaps.normalMap,
+              normalScale: new THREE.Vector2(1.15, 1.15),
               roughnessMap: originalMaterial.roughnessMap,
               metalnessMap: null,
               aoMap: originalMaterial.aoMap,
               bumpMap: originalMaterial.bumpMap,
               bumpScale: originalMaterial.bumpScale,
-              roughness: Math.max(originalMaterial.roughness, 0.94),
+              roughness: Math.max(originalMaterial.roughness, 0.95),
               metalness: 0,
-              specularIntensity: 0.15,
-              specularColor: new THREE.Color("#f5efe6"),
-              sheen: 0.76,
-              sheenRoughness: 0.86,
+              specularIntensity: 0.08,
+              specularColor: new THREE.Color("#f8f4eb"),
+              clearcoat: 0.03,
+              clearcoatRoughness: 0.35,
+              sheen: 0.82,
+              sheenRoughness: 0.82,
               sheenRoughnessMap: fiberMaps.sheenRoughnessMap,
               sheenColor: computeWoolSheenColor(yarnHex),
-              envMapIntensity: 0.55,
+              envMapIntensity: 0.48,
               side: originalMaterial.side,
             });
 
@@ -1940,7 +1989,7 @@ export function MintKnitwearPrototype({
               if (texture) texture.anisotropy = anisotropy;
             }
             if (material.normalMap) {
-              normalScaleDefaults.set(material, originalMaterial.normalScale.clone());
+              normalScaleDefaults.set(material, new THREE.Vector2(1.15, 1.15));
             }
             materials.push(material);
             object.material = material;

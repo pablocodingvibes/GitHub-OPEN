@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Application rules
+
 - Keep the sweater as typed structured design data in a shared React provider; session storage preserves a visitor's work without accounts or a backend.
 - Render knit motifs from shared pixel matrices into SVG and sample the same artwork for exports; the preview and craft chart must share one source of truth.
 - Generate duplicate-stitch charts and PDF booklets locally with deterministic calculations, never AI instructions; charts describe decoration, not garment construction.
