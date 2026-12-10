@@ -340,25 +340,83 @@ export function surpriseDesign(): Design {
     if (value === undefined) throw new Error("Empty options");
     return value;
   };
+
+  // Start from a base design but randomize everything for dramatic variety
   const base = welcomeExampleDesign();
+
+  // 1. Randomize sweater color
   base.sweaterColor = pick(yarns).id;
-  const motifColor = pick(yarns.filter((y) => y.id !== base.sweaterColor)).id;
-  const kind = pick(["deer", "gingerbread", "tree", "bauble", "star"] as const);
-  base.decorations = base.decorations.map((d) => ({
-    ...d,
-    color: motifColor,
-    ...(d.kind === "tree" ? { kind } : {}),
-  }));
-  base.decorations.push({
-    id: "random-text",
-    kind: "text",
-    text: pick(["OH DEER", "SLEIGH ALL DAY", "HO HO NO", "FESTIVE-ish"]),
-    x: 300,
-    y: 324,
-    size: 26,
-    rotation: 0,
-    color: motifColor,
+
+  // 2. Randomize motif color (different from sweater color)
+  const availableYarns = yarns.filter((y) => y.id !== base.sweaterColor);
+  const motifColor = pick(availableYarns).id;
+
+  // 3. Randomize motif kind (type of decoration)
+  const motifKinds = ["deer", "gingerbread", "tree", "bauble", "star"] as const;
+  const motifKind = pick(motifKinds);
+
+  // 4. Keep 50% of existing decorations randomly, replace the rest
+  const keptDecorations = base.decorations.filter(
+    (_, index) => Math.random() > 0.5
+  );
+
+  // Build new decorations with random properties
+  const newDecorations: Decoration[] = [];
+
+  // Add kept decorations with new color and random placement/rotation
+  keptDecorations.forEach((d) => {
+    newDecorations.push({
+      id: d.id,
+      kind: d.kind,
+      // Randomize position slightly across the sweater
+      x: d.x + (Math.random() - 0.5) * 150,
+      y: d.y + (Math.random() - 0.5) * 150,
+      // Randomize size slightly
+      size: Math.max(10, d.size + (Math.random() - 0.5) * 20),
+      // Randomize rotation
+      rotation: (d.rotation + Math.random() * 60) % 360,
+      color: motifColor,
+      text: d.kind === "text" ? (d.text ?? "OH DEER") : undefined,
+    });
   });
+
+  // Add new random decorations (1-4 additional)
+  const newMotifKinds = ["deer", "gingerbread", "tree", "bauble", "star"] as const;
+  const numNewDecorations = Math.floor(Math.random() * 4) + 1; // 1-4 new decorations
+
+  for (let i = 0; i < numNewDecorations; i++) {
+    const newKind = pick(newMotifKinds);
+    const newColor = pick(yarns.filter((y) => y.id !== base.sweaterColor).id);
+    const size = Math.floor(Math.random() * 40) + 20; // 20-60
+    const x = Math.random() * 500; // spread across the sweater width
+    const y = Math.random() * 400; // spread down the sweater
+    const rotation = Math.random() * 360;
+
+    newDecorations.push({
+      id: `surprise-${Math.random().toString(36).slice(2)}`,
+      kind: newKind,
+      x,
+      y,
+      size,
+      rotation,
+      color: newColor,
+      text: newKind === "text" ? pick(["OH DEER", "SLEIGH ALL DAY", "JOY", "PEACE"]) : undefined,
+    });
+  }
+
+  // Combine kept + new decorations, ensuring unique IDs
+  const allDecorations = [...keptDecorations, ...newDecorations];
+  base.decorations = Array.from(new Set(allDecorations)).map((d) => ({
+    id: d.id,
+    kind: d.kind,
+    x: d.x,
+    y: d.y,
+    size: d.size,
+    rotation: d.rotation % 360,
+    color: d.color,
+    text: d.text,
+  }));
+
   return base;
 }
 export const silhouette =

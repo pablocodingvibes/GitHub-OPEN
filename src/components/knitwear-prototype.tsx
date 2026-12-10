@@ -649,7 +649,8 @@ function createSeededRandom(seed: number) {
 
 function computeWoolSheenColor(yarnHex: string) {
   const base = new THREE.Color(yarnHex);
-  const luminance = base.getLuminance();
+  // THREE.Color stores linear RGB; compute relative luminance directly.
+  const luminance = 0.2126 * base.r + 0.7152 * base.g + 0.0722 * base.b;
   const warmHighlight = new THREE.Color("#fff8eb");
   const coolHighlight = new THREE.Color("#ebe8e0");
   return luminance > 0.5

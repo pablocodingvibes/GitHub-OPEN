@@ -12,9 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DesignRouteImport } from './routes/design'
 import { Route as GreetingRouteImport } from './routes/greeting'
-import { Route as MasterpieceRouteImport } from './routes/masterpiece'
 import { Route as PatternRouteImport } from './routes/pattern'
 import { Route as Prototype3dRouteImport } from './routes/prototype-3d'
+import { Route as SweaterWallRouteImport } from './routes/sweater-wall'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -31,11 +31,6 @@ const GreetingRoute = GreetingRouteImport.update({
   path: '/greeting',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MasterpieceRoute = MasterpieceRouteImport.update({
-  id: '/masterpiece',
-  path: '/masterpiece',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PatternRoute = PatternRouteImport.update({
   id: '/pattern',
   path: '/pattern',
@@ -46,31 +41,36 @@ const Prototype3dRoute = Prototype3dRouteImport.update({
   path: '/prototype-3d',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SweaterWallRoute = SweaterWallRouteImport.update({
+  id: '/sweater-wall',
+  path: '/sweater-wall',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/design': typeof DesignRoute
   '/greeting': typeof GreetingRoute
-  '/masterpiece': typeof MasterpieceRoute
   '/pattern': typeof PatternRoute
   '/prototype-3d': typeof Prototype3dRoute
+  '/sweater-wall': typeof SweaterWallRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/design': typeof DesignRoute
   '/greeting': typeof GreetingRoute
-  '/masterpiece': typeof MasterpieceRoute
   '/pattern': typeof PatternRoute
   '/prototype-3d': typeof Prototype3dRoute
+  '/sweater-wall': typeof SweaterWallRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/design': typeof DesignRoute
   '/greeting': typeof GreetingRoute
-  '/masterpiece': typeof MasterpieceRoute
   '/pattern': typeof PatternRoute
   '/prototype-3d': typeof Prototype3dRoute
+  '/sweater-wall': typeof SweaterWallRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -78,34 +78,34 @@ export interface FileRouteTypes {
     | '/'
     | '/design'
     | '/greeting'
-    | '/masterpiece'
     | '/pattern'
     | '/prototype-3d'
+    | '/sweater-wall'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/design'
     | '/greeting'
-    | '/masterpiece'
     | '/pattern'
     | '/prototype-3d'
+    | '/sweater-wall'
   id:
     | '__root__'
     | '/'
     | '/design'
     | '/greeting'
-    | '/masterpiece'
     | '/pattern'
     | '/prototype-3d'
+    | '/sweater-wall'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DesignRoute: typeof DesignRoute
   GreetingRoute: typeof GreetingRoute
-  MasterpieceRoute: typeof MasterpieceRoute
   PatternRoute: typeof PatternRoute
   Prototype3dRoute: typeof Prototype3dRoute
+  SweaterWallRoute: typeof SweaterWallRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -131,13 +131,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GreetingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/masterpiece': {
-      id: '/masterpiece'
-      path: '/masterpiece'
-      fullPath: '/masterpiece'
-      preLoaderRoute: typeof MasterpieceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/pattern': {
       id: '/pattern'
       path: '/pattern'
@@ -152,6 +145,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Prototype3dRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sweater-wall': {
+      id: '/sweater-wall'
+      path: '/sweater-wall'
+      fullPath: '/sweater-wall'
+      preLoaderRoute: typeof SweaterWallRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -159,9 +159,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DesignRoute: DesignRoute,
   GreetingRoute: GreetingRoute,
-  MasterpieceRoute: MasterpieceRoute,
   PatternRoute: PatternRoute,
   Prototype3dRoute: Prototype3dRoute,
+  SweaterWallRoute: SweaterWallRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
